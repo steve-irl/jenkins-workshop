@@ -1,0 +1,21 @@
+jenkins:
+  securityRealm:
+    local:
+      allowsSignup: false
+      users:
+        - id: ${JENKINS_ADMIN_ID}
+          password: ${JENKINS_ADMIN_PASSWORD}
+        - id: ${JENKINS_DEV_ID}
+          password: ${JENKINS_DEV_PASSWORD}
+
+  authorizationStrategy:
+    projectMatrix:
+      permissions:
+        - "Overall/Administer:${JENKINS_ADMIN_ID}"
+        - "Overall/Read:${JENKINS_DEV_ID}"
+        - "Job/Read:${JENKINS_DEV_ID}"
+        - "Job/Build:${JENKINS_DEV_ID}"
+
+unclassified:
+  location:
+    url: ${JENKINS_URL}
