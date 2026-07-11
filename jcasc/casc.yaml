@@ -19,3 +19,21 @@ jenkins:
 unclassified:
   location:
     url: ${JENKINS_URL}
+
+jobs:
+  - script: >
+      pipelineJob('pipeline1') {
+        definition {
+          cpsScm {
+            scm {
+              git {
+                remote {
+                  url('https://github.com/steve-irl/jenkins-workshop.git')
+                }
+                branches('*/main')
+              }
+            }
+            scriptPath('Jenkinsfile')
+          }
+        }
+      }
